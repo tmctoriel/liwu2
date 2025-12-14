@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURE TRANSMISSION // S-23</title>
+    <style>
+        :root {
+            --hacker-green: #0f0;
+            --bg-color: #000;
+            --xmas-red: #d40000;
+            --xmas-gold: #ffd700;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--hacker-green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: background-color 1s ease;
+        }
+
+        /* 第一阶段：黑客界面 */
+        #hacker-screen {
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-shadow: 2px 2px 0px #003300;
+            margin-bottom: 0.5rem;
+        }
+
+        .glitch {
+            animation: glitch 1s linear infinite;
+        }
+
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px,0) skew(0deg); }
+            4%, 60% { transform: translate(-2px,0) skew(0deg); }
+            62% { transform: translate(0,0) skew(5deg); }
+        }
+
+        .data-block {
+            border: 1px solid var(--hacker-green);
+            padding: 20px;
+            margin: 20px 0;
+            background: rgba(0, 20, 0, 0.8);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+
+        .mystery-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            word-break: break-all;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: transparent;
+            color: var(--hacker-green);
+            border: 2px solid var(--hacker-green);
+            padding: 15px 30px;
+            font-family: inherit;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            background: var(--hacker-green);
+            color: #000;
+            box-shadow: 0 0 20px var(--hacker-green);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        /* 进度条 */
+        #progress-container {
+            width: 100%;
+            height: 10px;
+            border: 1px solid var(--hacker-green);
+            margin-top: 20px;
+            display: none;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--hacker-green);
+            transition: width 0.1s linear;
+        }
+
+        #status-text {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            min-height: 1.2em;
+        }
+
+        /* 第二阶段：圣诞界面 */
+        #xmas-screen {
+            display: none;
+            text-align: center;
+            z-index: 20;
+            color: #fff;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .xmas-title {
+            font-size: 3.5rem;
+            color: var(--xmas-gold);
+            text-shadow: 0 0 10px red;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .sub-msg {
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        /* 雪花特效 */
+        .snowflake {
+            color: #fff;
+            font-size: 1em;
+            font-family: Arial;
+            text-shadow: 0 0 1px #000;
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 10s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-play-state: running, running;
+        }
+
+        @keyframes snowflakes-fall {
+            0% { top: -10%; }
+            100% { top: 100%; }
+        }
+        @keyframes snowflakes-shake {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(80px); }
+            100% { transform: translateX(0px); }
+        }
+        
+        .snowflake:nth-of-type(0) { left: 1%; animation-delay: 0s, 0s }
+        .snowflake:nth-of-type(1) { left: 10%; animation-delay: 1s, 1s }
+        .snowflake:nth-of-type(2) { left: 20%; animation-delay: 6s, .5s }
+        .snowflake:nth-of-type(3) { left: 30%; animation-delay: 4s, 2s }
+        .snowflake:nth-of-type(4) { left: 40%; animation-delay: 2s, 2s }
+        .snowflake:nth-of-type(5) { left: 50%; animation-delay: 8s, 3s }
+        .snowflake:nth-of-type(6) { left: 60%; animation-delay: 6s, 2s }
+        .snowflake:nth-of-type(7) { left: 70%; animation-delay: 2.5s, 1s }
+        .snowflake:nth-of-type(8) { left: 80%; animation-delay: 1s, 0s }
+        .snowflake:nth-of-type(9) { left: 90%; animation-delay: 3s, 1.5s }
+
+    </style>
+</head>
+<body>
+
+    <div id="hacker-screen">
+        <h1 class="glitch">⚠️ SYSTEM ALERT ⚠️</h1>
+        <h2 style="color: white;">TARGET: SOUTH 23°</h2>
+        
+        <div class="data-block">
+            <div class="mystery-text" id="random-code">
+                0x4F 0xA1 [ENCRYPTED_DATA] ... ⍙⏃⍀⋏⟟⋏☌
+            </div>
+            <button id="decode-btn" onclick="startDecode()">[ 点击解析信号 ]</button>
+            <div id="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="status-text">WAITING FOR INPUT...</div>
+        </div>
+    </div>
+
+    <div id="xmas-screen">
+        <div class="xmas-title">🎄 圣诞快乐! 🎄</div>
+        <div class="sub-msg">你收到的礼物是：<br>天天开心 & 万事如意</div>
+        <div class="sub-msg" style="font-size: 1rem; margin-top:30px; opacity: 0.8">
+            (南纬23度是太阳在冬至直射的地方<br>那是夏天，也是最温暖的祝福)
+        </div>
+    </div>
+
+    <div id="snow-container" style="display:none">
+        <div class="snowflake">❅</div><div class="snowflake">❅</div>
+        <div class="snowflake">❆</div><div class="snowflake">❄</div>
+        <div class="snowflake">❅</div><div class="snowflake">❆</div>
+        <div class="snowflake">❄</div><div class="snowflake">❅</div>
+        <div class="snowflake">❆</div><div class="snowflake">❄</div>
+    </div>
+
+    <script>
+        function startDecode() {
+            const btn = document.getElementById('decode-btn');
+            const status = document.getElementById('status-text');
+            const progressContainer = document.getElementById('progress-container');
+            const progressBar = document.getElementById('progress-bar');
+            const randomCodeDiv = document.getElementById('random-code');
+
+            btn.style.display = 'none'; // 隐藏按钮
+            progressContainer.style.display = 'block'; // 显示进度条
+
+            let progress = 0;
+            
+            // 随机字符生成器
+            const interval = setInterval(() => {
+                progress += 1;
+                progressBar.style.width = progress + '%';
+                
+                // 随机生成乱码
+                const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;':,./<>?";
+                let randomStr = "";
+                for(let i=0; i<30; i++) {
+                    randomStr += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                randomCodeDiv.innerText = randomStr;
+
+                // 更新状态文字
+                if(progress < 30) status.innerText = "CONNECTING TO SATELLITE...";
+                else if(progress < 60) status.innerText = "DECRYPTING COORDINATES S-23...";
+                else if(progress < 90) status.innerText = "DOWNLOADING PACKAGE...";
+                else status.innerText = "FINALIZING...";
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    triggerChristmas();
+                }
+            }, 30); // 速度
+        }
+
+        function triggerChristmas() {
+            // 隐藏黑客界面
+            document.getElementById('hacker-screen').style.display = 'none';
+            
+            // 改变背景颜色
+            document.body.style.backgroundColor = '#0f3b1e'; // 圣诞绿背景
+            
+            // 显示圣诞界面
+            const xmasScreen = document.getElementById('xmas-screen');
+            xmasScreen.style.display = 'block';
+            
+            // 显示雪花
+            document.getElementById('snow-container').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
